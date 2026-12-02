@@ -1,0 +1,114 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import ProductIcon from "../components/ProductIcon.astro";
+import { fa } from "../data/fa";
+
+const description = "میکروزاد ارائه‌دهنده محصولات نرم‌افزاری و راهکارهای مهندسی برای کسب‌وکارها و سازمان‌ها؛ از LMS و موتور گردش‌کار تا مدیریت لایسنس و توسعه سفارشی .NET.";
+---
+<MainLayout title="میکروزاد | محصولات نرم‌افزاری و راهکارهای مهندسی" description={description} lang="fa" dir="rtl">
+  <Header content={fa} lang="fa" />
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">{fa.heroEyebrow}</span>
+          <h1>{fa.heroTitle}</h1>
+          <p class="hero-copy">{fa.heroText}</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="/products/">{fa.primaryCta} <span aria-hidden="true">←</span></a>
+            <a class="button button-outline" href="/contact/">{fa.secondaryCta}</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="نمایی انتزاعی از یک داشبورد نرم‌افزاری">
+          <div class="dashboard">
+            <div class="dash-top"><span>MICROZOD / WORKSPACE</span><span class="dash-dots"><i></i><i></i><i></i></span></div>
+            <div class="dash-body">
+              <div class="dash-side">
+                <div class="dash-tile dark"><div class="dash-label">وضعیت فرآیندها</div><div class="dash-value">۸۴٪</div></div>
+                <div class="dash-tile"><div class="dash-label">کارهای در جریان</div><div class="dash-value">۱۲۸</div></div>
+                <div class="dash-tile"><div class="dash-label">کاربران فعال</div><div class="dash-value">۲,۴۰۶</div></div>
+              </div>
+              <div class="dash-main">
+                <div class="dash-tile"><div class="dash-label">نمای کلی عملکرد</div><div class="dash-value">رشد پایدار</div></div>
+                <div class="dash-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="dash-tile"><div class="dash-label">گزارش سامانه</div><div class="dash-value">به‌روزرسانی شد</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-chip">راهکارهای یکپارچه <span>طراحی‌شده برای رشد</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{fa.productsEyebrow}</span>
+          <h2>{fa.productsTitle}</h2>
+          <p>{fa.productsText}</p>
+        </div>
+        <div class="product-grid">
+          {fa.products.map((product) => (
+            <article class="product-card">
+              <span class="product-number">{product.number}</span>
+              <div class="product-icon"><ProductIcon kind={product.icon} /></div>
+              <h3>{product.title}</h3>
+              <span class="subtitle">{product.subtitle}</span>
+              <p>{product.text}</p>
+              <a class="card-link" href={product.href}>اطلاعات بیشتر <span aria-hidden="true">←</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="services">
+      <div class="container services-layout">
+        <div class="section-head">
+          <span class="eyebrow">{fa.servicesEyebrow}</span>
+          <h2>{fa.servicesTitle}</h2>
+          <p>{fa.servicesText}</p>
+          <div style="margin-top:26px"><a class="button button-primary" href="/services/">آشنایی با خدمات <span aria-hidden="true">←</span></a></div>
+        </div>
+        <div class="service-list">
+          {fa.services.map((service, index) => (
+            <article class="service-item">
+              <span class="service-index">0{index + 1}</span>
+              <div><h3>{service.title}</h3><p>{service.text}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{fa.approachEyebrow}</span>
+          <h2>{fa.approachTitle}</h2>
+        </div>
+        <div class="steps-grid">
+          {fa.steps.map((step) => (
+            <article class="step">
+              <span class="step-number">{step.n}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-content"><h2>{fa.ctaTitle}</h2><p>{fa.ctaText}</p></div>
+          <a class="button button-light" href="/contact/">{fa.ctaButton} <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer content={fa} lang="fa" />
+</MainLayout>

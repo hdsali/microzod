@@ -1,0 +1,32 @@
+---
+const { content, lang = "fa" } = Astro.props;
+const isEnglish = lang === "en";
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href={isEnglish ? "/en/" : "/"}><span class="brand-mark">M</span><span>microzod</span></a>
+        <p>{content.footerText}</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>{isEnglish ? "Explore" : "دسترسی سریع"}</h4>
+          <a href={isEnglish ? "/en/products/" : "/products/"}>{isEnglish ? "Products" : "محصولات"}</a>
+          <a href={isEnglish ? "/en/services/" : "/services/"}>{isEnglish ? "Services" : "خدمات"}</a>
+          <a href={isEnglish ? "/en/about/" : "/about/"}>{isEnglish ? "About us" : "درباره ما"}</a>
+        </div>
+        <div class="footer-col">
+          <h4>{isEnglish ? "Connect" : "ارتباط با ما"}</h4>
+          <a href={isEnglish ? "/en/contact/" : "/contact/"}>{isEnglish ? "Contact" : "تماس با ما"}</a>
+          <a href="mailto:info@microzod.ir">info@microzod.ir</a>
+          <a href={isEnglish ? "/" : "/en/"}>{isEnglish ? "فارسی" : "English"}</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} Microzod. {content.copyright}</span>
+      <span>{isEnglish ? "Software Products & Engineering Solutions" : "محصولات نرم‌افزاری و راهکارهای مهندسی"}</span>
+    </div>
+  </div>
+</footer>

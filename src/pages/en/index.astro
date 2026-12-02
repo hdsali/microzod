@@ -1,0 +1,114 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import ProductIcon from "../../components/ProductIcon.astro";
+import { en } from "../../data/en";
+
+const description = "Microzod builds software products and engineering solutions for businesses and organizations, including LMS, workflow automation, software licensing and custom .NET development.";
+---
+<MainLayout title="Microzod | Software Products & Engineering Solutions" description={description} lang="en" dir="ltr">
+  <Header content={en} lang="en" />
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">{en.heroEyebrow}</span>
+          <h1>{en.heroTitle}</h1>
+          <p class="hero-copy">{en.heroText}</p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="/en/products/">{en.primaryCta} <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="/en/contact/">{en.secondaryCta}</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract software dashboard illustration">
+          <div class="dashboard">
+            <div class="dash-top"><span>MICROZOD / WORKSPACE</span><span class="dash-dots"><i></i><i></i><i></i></span></div>
+            <div class="dash-body">
+              <div class="dash-side">
+                <div class="dash-tile dark"><div class="dash-label">Process health</div><div class="dash-value">84%</div></div>
+                <div class="dash-tile"><div class="dash-label">Tasks in progress</div><div class="dash-value">128</div></div>
+                <div class="dash-tile"><div class="dash-label">Active users</div><div class="dash-value">2,406</div></div>
+              </div>
+              <div class="dash-main">
+                <div class="dash-tile"><div class="dash-label">Performance overview</div><div class="dash-value">Growing steadily</div></div>
+                <div class="dash-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="dash-tile"><div class="dash-label">System report</div><div class="dash-value">Just updated</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="floating-chip">Connected solutions <span>Designed to scale</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{en.productsEyebrow}</span>
+          <h2>{en.productsTitle}</h2>
+          <p>{en.productsText}</p>
+        </div>
+        <div class="product-grid">
+          {en.products.map((product) => (
+            <article class="product-card">
+              <span class="product-number">{product.number}</span>
+              <div class="product-icon"><ProductIcon kind={product.icon} /></div>
+              <h3>{product.title}</h3>
+              <span class="subtitle">{product.subtitle}</span>
+              <p>{product.text}</p>
+              <a class="card-link" href={product.href}>Explore product <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="services">
+      <div class="container services-layout">
+        <div class="section-head">
+          <span class="eyebrow">{en.servicesEyebrow}</span>
+          <h2>{en.servicesTitle}</h2>
+          <p>{en.servicesText}</p>
+          <div style="margin-top:26px"><a class="button button-primary" href="/en/services/">Explore services <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="service-list">
+          {en.services.map((service, index) => (
+            <article class="service-item">
+              <span class="service-index">0{index + 1}</span>
+              <div><h3>{service.title}</h3><p>{service.text}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">{en.approachEyebrow}</span>
+          <h2>{en.approachTitle}</h2>
+        </div>
+        <div class="steps-grid">
+          {en.steps.map((step) => (
+            <article class="step">
+              <span class="step-number">{step.n}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-content"><h2>{en.ctaTitle}</h2><p>{en.ctaText}</p></div>
+          <a class="button button-light" href="/en/contact/">{en.ctaButton} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer content={en} lang="en" />
+</MainLayout>

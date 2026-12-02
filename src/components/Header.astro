@@ -1,0 +1,33 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+interface HeaderContent {
+  nav: NavItem[];
+}
+interface Props {
+  content: HeaderContent;
+  lang?: "fa" | "en";
+}
+
+const { content, lang = "fa" } = Astro.props as Props;
+const isEnglish = lang === "en";
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={isEnglish ? "/en/" : "/"} aria-label="Microzod home">
+      <span class="brand-mark">M</span><span>microzod</span>
+    </a>
+    <nav class="nav-links" aria-label={isEnglish ? "Main navigation" : "منوی اصلی"}>
+      {content.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a class="lang-switch" href={isEnglish ? "/" : "/en/"} aria-label={isEnglish ? "Switch to Persian" : "Switch to English"}>
+        {isEnglish ? "FA" : "EN"} <span aria-hidden="true">/</span> <strong>{isEnglish ? "EN" : "FA"}</strong>
+      </a>
+      <a class="button button-primary" href={isEnglish ? "/en/contact/" : "/contact/"}>{isEnglish ? "Get in touch" : "درخواست مشاوره"}</a>
+      <a class="mobile-menu" href={isEnglish ? "/en/contact/" : "/contact/"}>{isEnglish ? "Contact" : "تماس"}</a>
+    </div>
+  </div>
+</header>
