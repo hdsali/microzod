@@ -1,5 +1,6 @@
 ---
-import BasicPage from "../../../components/BasicPage.astro";
-import { fa } from "../../../data/fa";
+import ProductPage from "../../../components/ProductPage.astro";
+import { products } from "../../../data/products";
+const product = products["lms"]["fa"];
 ---
-<BasicPage lang="fa" dir="rtl" homeHref="/" content={fa} title="سامانه مدیریت یادگیری" description="مدیریت دوره‌ها، فراگیران، مدرس‌ها و محتوای آموزشی در یک سامانه." intro="مدیریت دوره‌ها، فراگیران، مدرس‌ها و محتوای آموزشی در یک سامانه." />
+<ProductPage product={product} />

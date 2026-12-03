@@ -1,9 +1,10 @@
 ---
 import "../styles/global.css";
-const { title, description, lang = "fa", dir = "rtl" } = Astro.props;
+const { title, description, lang = "fa", dir = "rtl", alternateHref } = Astro.props;
 const isEnglish = lang === "en";
 const homeUrl = isEnglish ? "/en/" : "/";
-const alternateUrl = isEnglish ? "/" : "/en/";
+const faUrl = isEnglish ? (alternateHref ?? "/") : Astro.url.pathname;
+const enUrl = isEnglish ? Astro.url.pathname : (alternateHref ?? "/en/");
 ---
 <!doctype html>
 <html lang={lang} dir={dir}>
@@ -14,8 +15,8 @@ const alternateUrl = isEnglish ? "/" : "/en/";
     <meta name="theme-color" content="#101b35" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={`https://microzod.ir${Astro.url.pathname}`} />
-    <link rel="alternate" hreflang="fa" href={`https://microzod.ir${isEnglish ? "/" : Astro.url.pathname}`} />
-    <link rel="alternate" hreflang="en" href={`https://microzod.ir${isEnglish ? Astro.url.pathname : "/en/"}`} />
+    <link rel="alternate" hreflang="fa" href={`https://microzod.ir${faUrl}`} />
+    <link rel="alternate" hreflang="en" href={`https://microzod.ir${enUrl}`} />
     <link rel="alternate" hreflang="x-default" href="https://microzod.ir/" />
     <title>{title}</title>
   </head>

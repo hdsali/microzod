@@ -9,9 +9,10 @@ interface HeaderContent {
 interface Props {
   content: HeaderContent;
   lang?: "fa" | "en";
+  alternateHref?: string;
 }
 
-const { content, lang = "fa" } = Astro.props as Props;
+const { content, lang = "fa", alternateHref } = Astro.props as Props;
 const isEnglish = lang === "en";
 ---
 <header class="site-header">
@@ -23,7 +24,7 @@ const isEnglish = lang === "en";
       {content.nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
     <div class="header-actions">
-      <a class="lang-switch" href={isEnglish ? "/" : "/en/"} aria-label={isEnglish ? "Switch to Persian" : "Switch to English"}>
+      <a class="lang-switch" href={alternateHref ?? (isEnglish ? "/" : "/en/")} aria-label={isEnglish ? "Switch to Persian" : "Switch to English"}>
         {isEnglish ? "FA" : "EN"} <span aria-hidden="true">/</span> <strong>{isEnglish ? "EN" : "FA"}</strong>
       </a>
       <a class="button button-primary" href={isEnglish ? "/en/contact/" : "/contact/"}>{isEnglish ? "Get in touch" : "درخواست مشاوره"}</a>

@@ -1,5 +1,313 @@
+
 ---
-import BasicPage from "../../../components/BasicPage.astro";
+import MainLayout from "../../../layouts/MainLayout.astro";
+import Header from "../../../components/Header.astro";
+import Footer from "../../../components/Footer.astro";
 import { en } from "../../../data/en";
+import { products } from "../../../data/products";
+
+import { icon } from "@fortawesome/fontawesome-svg-core";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+
+import {
+  faGraduationCap,
+  faKey,
+  faDiagramProject,
+} from "@fortawesome/free-solid-svg-icons";
+
+const productList = [
+  products.lms.en,
+  products.licensing.en,
+  products["workflow-engine"].en,
+];
+
+const productIcons: Record<string, IconDefinition> = {
+  lms: faGraduationCap,
+  licensing: faKey,
+  "workflow-engine": faDiagramProject,
+};
 ---
-<BasicPage lang="en" dir="ltr" homeHref="/en/" content={en} title="Software Products" description="Explore Microzod software products for learning management, workflow automation, licensing and enterprise needs." intro="Microzod products help organizations manage important business processes with greater clarity and control." />
+
+<MainLayout
+  title="Products | Microzod"
+  description="Microzod software products for learning management, workflow automation, software licensing and enterprise needs."
+  lang="en"
+  dir="ltr"
+>
+  <Header content={en} lang="en" />
+
+  <main>
+    <!-- Products Hero -->
+    <section class="products-hero">
+      <div class="container">
+        <span class="eyebrow">MICROZOD PRODUCTS</span>
+
+        <h1>Software Solutions for Smarter Organizations</h1>
+
+        <p>
+          Microzod products help organizations manage their key operations
+          through integrated, intelligent and efficient software solutions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Product Cards -->
+    <section class="section products-section">
+      <div class="container">
+        <div class="section-head products-heading">
+          <span class="eyebrow">OUR PRODUCTS</span>
+          <h2>Explore Our Software Solutions</h2>
+          <p>
+            Discover software platforms designed to simplify management,
+            improve operational efficiency and support business growth.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          {productList.map((product) => (
+            <article class="product-card">
+              <div class="product-card-symbol">
+                <Fragment
+                  set:html={icon(
+                    productIcons[product.slug],
+                    {
+                      attributes: {
+                        "aria-hidden": "true",
+                        focusable: "false",
+                      },
+                    }
+                  ).html.join("")}
+                />
+              </div>
+
+              <span class="eyebrow">{product.eyebrow}</span>
+
+              <h2>{product.title}</h2>
+
+              <h3>{product.subtitle}</h3>
+
+              <p>{product.description}</p>
+
+              <a
+                class="button button-primary product-card-link"
+                href={`/en/products/${product.slug}/`}
+              >
+                Explore Product
+                <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Section -->
+    <section class="products-bottom">
+      <div class="container">
+        <h2>Looking for the Right Solution?</h2>
+        <p>
+          Get in touch with Microzod to discuss your organization's
+          requirements and find the right software solution.
+        </p>
+
+        <a class="button button-light" href="/en/contact/">
+          Contact Us
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer content={en} lang="en" />
+</MainLayout>
+
+<style>
+  /* Hero */
+  .products-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 95px 0 85px;
+    color: white;
+    background:
+      radial-gradient(
+        circle at 80% 20%,
+        rgba(53, 195, 215, .18),
+        transparent 28%
+      ),
+      linear-gradient(125deg, #101b35 0%, #172b50 68%, #1b3a60 100%);
+  }
+
+  .products-hero h1 {
+    max-width: 850px;
+    margin: 20px 0;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.2;
+    letter-spacing: -.04em;
+  }
+
+  .products-hero p {
+    max-width: 720px;
+    color: #bdcbe0;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  /* Product Section */
+  .products-section {
+    padding-block: 85px;
+  }
+
+  .products-heading {
+    max-width: 750px;
+    margin-bottom: 42px;
+  }
+
+  .products-heading h2 {
+    color: var(--navy);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    margin: 14px 0;
+  }
+
+  .products-heading p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  /* Product Grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  /* Product Card */
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 12px 35px rgba(16, 27, 53, .05);
+    transition:
+      transform .25s ease,
+      box-shadow .25s ease,
+      border-color .25s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(53, 195, 215, .5);
+    box-shadow: 0 20px 45px rgba(16, 27, 53, .10);
+  }
+
+  /* Font Awesome Icon */
+  .product-card-symbol {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(145deg, #172b50, #1b3a60);
+    font-size: 1.8rem;
+    box-shadow: 0 10px 25px rgba(23, 43, 80, .16);
+  }
+
+  .product-card-symbol :global(svg) {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Card Content */
+  .product-card h2 {
+    margin: 15px 0 8px;
+    color: var(--navy);
+    font-size: 1.5rem;
+    line-height: 1.4;
+  }
+
+  .product-card h3 {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+
+  .product-card p {
+    flex: 1;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 1.9;
+    margin: 0 0 28px;
+  }
+
+  .product-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .product-card-link span {
+    transition: transform .2s ease;
+  }
+
+  .product-card-link:hover span {
+    transform: translateX(4px);
+  }
+
+  /* Bottom CTA */
+  .products-bottom {
+    padding: 65px 0;
+    color: white;
+    text-align: center;
+    background: linear-gradient(125deg, #101b35, #1b3a60);
+  }
+
+  .products-bottom h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin: 0 0 15px;
+  }
+
+  .products-bottom p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #bdcbe0;
+    line-height: 1.9;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .products-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .products-hero {
+      padding: 65px 0 55px;
+    }
+
+    .products-section {
+      padding-block: 55px;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .product-card {
+      padding: 25px;
+    }
+
+    .products-bottom {
+      padding: 50px 20px;
+    }
+  }
+</style>

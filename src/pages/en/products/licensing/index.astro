@@ -1,5 +1,6 @@
 ---
-import BasicPage from "../../../../components/BasicPage.astro";
-import { en } from "../../../../data/en";
+import ProductPage from "../../../../components/ProductPage.astro";
+import { products } from "../../../../data/products";
+const product = products["licensing"]["en"];
 ---
-<BasicPage lang="en" dir="ltr" homeHref="/en/" content={en} title="Software Licensing System" description="Issue, activate and validate software licenses." intro="Issue, activate and validate software licenses." />
+<ProductPage product={product} />

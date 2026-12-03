@@ -1,5 +1,6 @@
 ---
-import BasicPage from "../../../components/BasicPage.astro";
-import { fa } from "../../../data/fa";
+import ProductPage from "../../../components/ProductPage.astro";
+import { products } from "../../../data/products";
+const product = products["licensing"]["fa"];
 ---
-<BasicPage lang="fa" dir="rtl" homeHref="/" content={fa} title="سامانه مدیریت لایسنس" description="صدور، فعال‌سازی و اعتبارسنجی مجوزهای نرم‌افزاری." intro="صدور، فعال‌سازی و اعتبارسنجی مجوزهای نرم‌افزاری." />
+<ProductPage product={product} />

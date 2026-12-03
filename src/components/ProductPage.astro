@@ -1,0 +1,120 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { fa } from "../data/fa";
+import { en } from "../data/en";
+import type { ProductContent } from "../data/products";
+
+interface Props { product: ProductContent; }
+const { product } = Astro.props as Props;
+const isFa = product.lang === "fa";
+---
+<MainLayout title={`${product.title} | Microzod`} description={product.description} lang={product.lang} dir={product.dir} alternateHref={product.alternateHref}>
+  <Header content={isFa ? fa : en} lang={product.lang} alternateHref={product.alternateHref} />
+  <main class="product-detail">
+    <section class="product-hero">
+      <div class="container product-hero-inner">
+        <div class="product-hero-copy">
+          <span class="eyebrow">{product.eyebrow}</span>
+          <h1>{product.title}</h1>
+          <h2>{product.subtitle}</h2>
+          <p>{product.description}</p>
+          <div class="product-hero-actions">
+            <a class="button button-primary" href={product.contactHref}>{product.ctaButton}</a>
+            <a class="product-text-link" href={product.homeHref}>{isFa ? "بازگشت به صفحه اصلی" : "Back to home"} <span aria-hidden="true">{isFa ? "←" : "→"}</span></a>
+          </div>
+        </div>
+        <div class="product-hero-art" aria-hidden="true">
+          <div class="product-orbit orbit-one"></div><div class="product-orbit orbit-two"></div>
+          <div class="product-symbol">{product.slug === "lms" ? "LMS" : product.slug === "licensing" ? "KEY" : "FLOW"}</div>
+          <div class="product-art-chip chip-top">{product.slug === "lms" ? (isFa ? "مدیریت آموزش" : "Learning management") : product.slug === "licensing" ? (isFa ? "اعتبارسنجی" : "License validation") : (isFa ? "مدل‌سازی فرآیند" : "Process modeling")}</div>
+          <div class="product-art-chip chip-bottom">{product.slug === "lms" ? (isFa ? "دوره‌ها · فراگیران" : "Courses · Learners") : product.slug === "licensing" ? (isFa ? "فعال‌سازی · محدودیت‌ها" : "Activation · Entitlements") : (isFa ? "وظایف · تأییدها" : "Tasks · Approvals")}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product-overview" id="overview">
+      <div class="container product-two-col">
+        <div class="section-head">
+          <span class="eyebrow">{product.labels.overview}</span>
+          <h2>{product.overviewTitle}</h2>
+        </div>
+        <div class="product-long-copy"><p>{product.overview}</p><div class="product-callout"><strong>{product.challengeTitle}</strong><p>{product.challenge}</p></div></div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="features">
+      <div class="container">
+        <div class="section-head product-section-heading"><span class="eyebrow">{product.labels.features}</span><h2>{product.featuresTitle}</h2></div>
+        <div class="product-feature-grid">
+          {product.features.map((feature, i) => <article class="product-feature-card"><span class="feature-index">{String(i + 1).padStart(2, "0")}</span><h3>{feature.title}</h3><p>{feature.text}</p></article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="container product-benefits-layout">
+        <div class="section-head"><span class="eyebrow">{product.labels.benefits}</span><h2>{product.benefitsTitle}</h2></div>
+        <ul class="product-check-list">{product.benefits.map((benefit) => <li><span aria-hidden="true">✓</span>{benefit}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="use-cases">
+      <div class="container">
+        <div class="section-head product-section-heading"><span class="eyebrow">{product.labels.useCases}</span><h2>{product.useCasesTitle}</h2></div>
+        <div class="product-use-grid">{product.useCases.map((item, i) => <div class="product-use-item"><span>{String(i + 1).padStart(2, "0")}</span><strong>{item}</strong></div>)}</div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head product-section-heading"><span class="eyebrow">{product.labels.architecture}</span><h2>{product.architectureTitle}</h2><p>{product.architectureText}</p></div>
+        <div class="product-architecture-grid">{product.architecture.map((item, i) => <article class="architecture-card"><span>{String(i + 1).padStart(2, "0")}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="faq">
+      <div class="container product-faq-container">
+        <div class="section-head"><span class="eyebrow">{product.labels.faq}</span><h2>{product.faqTitle}</h2></div>
+        <div class="product-faq-list">{product.faqs.map((faq) => <details class="product-faq"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+      </div>
+    </section>
+
+    <section class="section product-cta-section">
+      <div class="container"><div class="cta-band"><div class="cta-content"><h2>{product.ctaTitle}</h2><p>{product.ctaText}</p></div><a class="button button-light" href={product.contactHref}>{product.ctaButton} <span aria-hidden="true">{isFa ? "←" : "→"}</span></a></div></div>
+    </section>
+  </main>
+  <Footer content={isFa ? fa : en} lang={product.lang} />
+</MainLayout>
+
+<style>
+.product-hero { position:relative; overflow:hidden; color:white; background:radial-gradient(circle at 82% 30%,rgba(53,195,215,.2),transparent 25%),linear-gradient(125deg,#101b35 0%,#172b50 68%,#1b3a60 100%); }
+.product-hero-inner { min-height:560px; display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:55px; padding-block:80px; position:relative; }
+.product-hero-copy { position:relative; z-index:1; }
+.product-hero h1 { font-size:clamp(2.5rem,5vw,4.3rem); line-height:1.17; letter-spacing:-.045em; margin:23px 0 15px; max-width:760px; }
+[dir="rtl"] .product-hero h1 { line-height:1.5; letter-spacing:0; }
+.product-hero h2 { color:#d5e1f3; font-size:clamp(1.05rem,2vw,1.35rem); line-height:1.7; font-weight:600; margin:0 0 16px; }
+.product-hero-copy > p { color:#bdcbe0; max-width:690px; font-size:1rem; line-height:2; margin:0; }
+.product-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:23px; margin-top:30px; }
+.product-text-link { color:#e1e9f6; font-size:.9rem; font-weight:700; }
+.product-text-link span { color:#48c5d6; margin-inline-start:6px; }
+.product-hero-art { min-height:340px; display:grid; place-items:center; position:relative; }
+.product-symbol { width:210px; height:210px; border-radius:42px; display:grid; place-items:center; color:#fff; font-size:2.1rem; letter-spacing:.08em; font-weight:900; background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06)); border:1px solid rgba(255,255,255,.3); box-shadow:0 30px 90px rgba(0,0,0,.2),inset 0 0 45px rgba(255,255,255,.07); transform:rotate(-7deg); backdrop-filter:blur(8px); }
+[dir="rtl"] .product-symbol { transform:rotate(7deg); }
+.product-orbit { position:absolute; border:1px solid rgba(88,207,222,.3); border-radius:50%; width:300px; height:300px; }
+.orbit-two { width:390px; height:390px; border-color:rgba(255,255,255,.1); }
+.product-art-chip { position:absolute; z-index:2; border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:12px 16px; color:#e9f5ff; background:rgba(13,27,51,.82); box-shadow:0 12px 30px rgba(0,0,0,.15); font-size:.76rem; font-weight:700; }
+.chip-top { top:38px; inset-inline-end:0; }.chip-bottom { bottom:34px; inset-inline-start:0; }
+.product-two-col { display:grid; grid-template-columns:.8fr 1.2fr; gap:75px; align-items:start; }
+.product-two-col .section-head { margin:0; }.product-long-copy { color:var(--muted); line-height:2; font-size:1rem; }.product-long-copy > p { margin:0; }
+.product-callout { border-inline-start:3px solid var(--cyan); padding:19px 22px; margin-top:30px; background:#f5f8fc; border-radius:0 12px 12px 0; }.product-callout strong { color:var(--navy); font-size:1.02rem; }.product-callout p { margin:8px 0 0; font-size:.9rem; }
+.product-section-heading { max-width:740px; }.product-feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }.product-feature-card { background:#fff; border:1px solid var(--line); border-radius:17px; padding:25px; min-height:205px; }.feature-index,.product-use-item > span,.architecture-card > span { color:var(--cyan); font-size:.78rem; font-weight:900; letter-spacing:.08em; }.product-feature-card h3 { color:var(--navy); font-size:1.06rem; margin:18px 0 9px; }.product-feature-card p,.architecture-card p { color:var(--muted); font-size:.88rem; line-height:1.9; margin:0; }
+.product-benefits-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:75px; align-items:start; }.product-benefits-layout .section-head { margin:0; }.product-check-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:18px 28px; }.product-check-list li { display:flex; align-items:flex-start; gap:11px; color:#536078; font-size:.92rem; line-height:1.8; }.product-check-list li span { flex:0 0 23px; width:23px; height:23px; display:grid; place-items:center; border-radius:50%; background:#e8f8fa; color:#159eaf; font-weight:900; font-size:.8rem; margin-top:2px; }
+.product-use-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }.product-use-item { min-height:115px; padding:22px; background:white; border:1px solid var(--line); border-radius:15px; display:flex; flex-direction:column; gap:13px; }.product-use-item strong { color:var(--navy); font-size:.93rem; line-height:1.7; }
+.product-architecture-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }.architecture-card { padding:24px 21px; border-top:2px solid #dce4f2; background:#fff; }.architecture-card h3 { color:var(--navy); font-size:1rem; margin:17px 0 9px; }
+.product-faq-container { display:grid; grid-template-columns:.7fr 1.3fr; gap:65px; align-items:start; }.product-faq-container .section-head { margin:0; }.product-faq-list { border-top:1px solid var(--line); }.product-faq { border-bottom:1px solid var(--line); padding:19px 0; }.product-faq summary { cursor:pointer; color:var(--navy); font-weight:800; font-size:.96rem; line-height:1.8; }.product-faq p { color:var(--muted); font-size:.9rem; line-height:1.9; margin:12px 0 0; }.product-cta-section { padding-top:40px; }
+[dir="rtl"] .product-hero h1,[dir="rtl"] .product-hero h2,[dir="rtl"] .product-hero-copy > p { text-align:right; }
+@media(max-width:900px) { .product-hero-inner { grid-template-columns:1fr; gap:20px; padding-block:65px; }.product-hero-art { min-height:290px; }.product-two-col,.product-benefits-layout,.product-faq-container { grid-template-columns:1fr; gap:28px; }.product-feature-grid { grid-template-columns:repeat(2,1fr); }.product-architecture-grid { grid-template-columns:repeat(2,1fr); } }
+@media(max-width:600px) { .product-hero h1 { font-size:2.5rem; }.product-hero-art { min-height:260px; }.product-symbol { width:165px;height:165px;border-radius:32px;font-size:1.7rem; }.product-orbit { width:245px;height:245px; }.orbit-two { width:300px;height:300px; }.chip-top { top:13px; }.chip-bottom { bottom:12px; }.product-feature-grid,.product-use-grid,.product-architecture-grid,.product-check-list { grid-template-columns:1fr; }.product-feature-card { min-height:0; }.product-hero-actions { align-items:flex-start; flex-direction:column; gap:18px; } }
+</style>

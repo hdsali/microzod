@@ -1,5 +1,317 @@
+
 ---
-import BasicPage from "../../components/BasicPage.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
 import { fa } from "../../data/fa";
+import { products } from "../../data/products";
+
+import { icon } from "@fortawesome/fontawesome-svg-core";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+
+import {
+  faGraduationCap,
+  faKey,
+  faDiagramProject,
+} from "@fortawesome/free-solid-svg-icons";
+
+const productList = [
+  products.lms.fa,
+  products.licensing.fa,
+  products["workflow-engine"].fa,
+];
+
+const productIcons: Record<string, IconDefinition> = {
+  lms: faGraduationCap,
+  licensing: faKey,
+  "workflow-engine": faDiagramProject,
+};
 ---
-<BasicPage lang="fa" dir="rtl" homeHref="/" content={fa} title="محصولات نرم‌افزاری" description="محصولات نرم‌افزاری میکروزد برای مدیریت آموزش، گردش‌کار، مجوز نرم‌افزار و نیازهای سازمانی." intro="محصولات میکروزد به سازمان‌ها کمک می‌کنند فرآیندهای کلیدی خود را یکپارچه‌تر مدیریت کنند." />
+
+<MainLayout
+  title="محصولات نرم‌افزاری | Microzod"
+  description="محصولات نرم‌افزاری میکروزد برای مدیریت آموزش، گردش‌کار، مجوز نرم‌افزار و نیازهای سازمانی."
+  lang="fa"
+  dir="rtl"
+>
+  <Header content={fa} lang="fa" />
+
+  <main>
+    <!-- Hero Section -->
+    <section class="products-hero">
+      <div class="container">
+        <span class="eyebrow">محصولات میکروزد</span>
+
+        <h1>راهکارهای نرم‌افزاری برای سازمان‌های هوشمند</h1>
+
+        <p>
+          محصولات میکروزد به سازمان‌ها کمک می‌کنند فرآیندهای کلیدی خود را
+          یکپارچه‌تر، هوشمندتر و کارآمدتر مدیریت کنند.
+        </p>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section products-section">
+      <div class="container">
+        <div class="section-head products-heading">
+          <span class="eyebrow">محصولات ما</span>
+
+          <h2>راهکارهای نرم‌افزاری میکروزد را بشناسید</h2>
+
+          <p>
+            مجموعه‌ای از محصولات نرم‌افزاری برای ساده‌سازی مدیریت،
+            افزایش بهره‌وری عملیاتی و پشتیبانی از رشد سازمان‌ها.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          {productList.map((product) => (
+            <article class="product-card">
+              <div class="product-card-symbol">
+                <Fragment
+                  set:html={icon(
+                    productIcons[product.slug],
+                    {
+                      attributes: {
+                        "aria-hidden": "true",
+                        focusable: "false",
+                      },
+                    }
+                  ).html.join("")}
+                />
+              </div>
+
+              <span class="eyebrow">{product.eyebrow}</span>
+
+              <h2>{product.title}</h2>
+
+              <h3>{product.subtitle}</h3>
+
+              <p>{product.description}</p>
+
+              <a
+                class="button button-primary product-card-link"
+                href={`/products/${product.slug}/`}
+              >
+                مشاهده محصول
+                <span aria-hidden="true">←</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="products-bottom">
+      <div class="container">
+        <h2>به دنبال راهکار مناسب برای سازمان خود هستید؟</h2>
+
+        <p>
+          برای بررسی نیازهای سازمان خود و انتخاب راهکار نرم‌افزاری مناسب،
+          با تیم میکروزد در ارتباط باشید.
+        </p>
+
+        <a class="button button-light" href="/contact/">
+          تماس با ما
+          <span aria-hidden="true">←</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer content={fa} lang="fa" />
+</MainLayout>
+
+<style>
+  /* Hero */
+  .products-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 95px 0 85px;
+    color: white;
+    background:
+      radial-gradient(
+        circle at 80% 20%,
+        rgba(53, 195, 215, .18),
+        transparent 28%
+      ),
+      linear-gradient(125deg, #101b35 0%, #172b50 68%, #1b3a60 100%);
+  }
+
+  .products-hero h1 {
+    max-width: 850px;
+    margin: 20px 0;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 1.5;
+  }
+
+  .products-hero p {
+    max-width: 720px;
+    color: #bdcbe0;
+    font-size: 1.05rem;
+    line-height: 2;
+    margin: 0;
+  }
+
+  /* Products Section */
+  .products-section {
+    padding-block: 85px;
+  }
+
+  .products-heading {
+    max-width: 750px;
+    margin-bottom: 42px;
+  }
+
+  .products-heading h2 {
+    color: var(--navy);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1.6;
+    margin: 14px 0;
+  }
+
+  .products-heading p {
+    color: var(--muted);
+    line-height: 2;
+    margin: 0;
+  }
+
+  /* Product Grid */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  /* Product Card */
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 12px 35px rgba(16, 27, 53, .05);
+    transition:
+      transform .25s ease,
+      box-shadow .25s ease,
+      border-color .25s ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(53, 195, 215, .5);
+    box-shadow: 0 20px 45px rgba(16, 27, 53, .10);
+  }
+
+  /* Font Awesome Icon */
+  .product-card-symbol {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    color: white;
+    background: linear-gradient(145deg, #172b50, #1b3a60);
+    font-size: 1.8rem;
+    box-shadow: 0 10px 25px rgba(23, 43, 80, .16);
+  }
+
+  .product-card-symbol :global(svg) {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Card Content */
+  .product-card h2 {
+    margin: 15px 0 8px;
+    color: var(--navy);
+    font-size: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .product-card h3 {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.9;
+  }
+
+  .product-card p {
+    flex: 1;
+    color: var(--muted);
+    font-size: .92rem;
+    line-height: 2;
+    margin: 0 0 28px;
+  }
+
+  .product-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .product-card-link span {
+    transition: transform .2s ease;
+  }
+
+  .product-card-link:hover span {
+    transform: translateX(-4px);
+  }
+
+  /* Contact CTA */
+  .products-bottom {
+    padding: 65px 0;
+    color: white;
+    text-align: center;
+    background: linear-gradient(125deg, #101b35, #1b3a60);
+  }
+
+  .products-bottom h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.6;
+    margin: 0 0 15px;
+  }
+
+  .products-bottom p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+    color: #bdcbe0;
+    line-height: 2;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .products-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .products-hero {
+      padding: 65px 0 55px;
+    }
+
+    .products-section {
+      padding-block: 55px;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .product-card {
+      padding: 25px;
+    }
+
+    .products-bottom {
+      padding: 50px 20px;
+    }
+  }
+</style>
