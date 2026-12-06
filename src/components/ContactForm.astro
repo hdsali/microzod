@@ -5,29 +5,61 @@ const { lang = "fa" } = Astro.props;
 const isEnglish = lang === "en";
 
 const siteKey = "0x4AAAAAAGhmzjwOiXP8slDp";
-const endpoint = "https://microzod-contact-api.hd-sali.workers.dev/contact";
+const endpoint =
+  "https://microzod-contact-api.hd-sali.workers.dev/contact";
 
 const subjects = [
-  { value: "General Inquiry", en: "General Inquiry", fa: "سؤالات عمومی" },
-  { value: "LMS Product", en: "LMS Product", fa: "سامانه مدیریت یادگیری" },
-  { value: "Workflow Engine", en: "Workflow Engine", fa: "موتور گردش کار" },
-  { value: "Licensing Management", en: "Licensing Management", fa: "مدیریت لایسنس" },
-  { value: "Custom Software Development", en: "Custom Software Development", fa: "توسعه نرم‌افزار سفارشی" },
-  { value: "Partnership", en: "Partnership / Business Proposal", fa: "همکاری تجاری" },
-  { value: "Other", en: "Other", fa: "سایر موارد" }
+  {
+    value: "General Inquiry",
+    en: "General Inquiry",
+    fa: "سؤالات عمومی",
+  },
+  {
+    value: "LMS Product",
+    en: "LMS Product",
+    fa: "سامانه مدیریت یادگیری",
+  },
+  {
+    value: "Workflow Engine",
+    en: "Workflow Engine",
+    fa: "موتور گردش کار",
+  },
+  {
+    value: "Licensing Management",
+    en: "Licensing Management",
+    fa: "مدیریت لایسنس",
+  },
+  {
+    value: "Custom Software Development",
+    en: "Custom Software Development",
+    fa: "توسعه نرم‌افزار سفارشی",
+  },
+  {
+    value: "Partnership",
+    en: "Partnership / Business Proposal",
+    fa: "همکاری تجاری",
+  },
+  {
+    value: "Other",
+    en: "Other",
+    fa: "سایر موارد",
+  },
 ];
 ---
 
 <section class="section">
   <div class="container">
     <div class="contact-wrapper">
+
       <div class="section-head">
         <span class="eyebrow">
           {isEnglish ? "CONTACT FORM" : "فرم تماس"}
         </span>
 
         <h2>
-          {isEnglish ? "Send us a message" : "پیام خود را برای ما ارسال کنید"}
+          {isEnglish
+            ? "Send us a message"
+            : "پیام خود را برای ما ارسال کنید"}
         </h2>
 
         <p>
@@ -48,12 +80,22 @@ const subjects = [
         data-error={isEnglish
           ? "Unable to send your message. Please try again."
           : "ارسال پیام با مشکل مواجه شد. لطفاً دوباره تلاش کنید."}
+        data-verification-error={isEnglish
+          ? "Please complete the security verification."
+          : "لطفاً تأیید امنیتی را تکمیل کنید."}
+        data-network-error={isEnglish
+          ? "A network error occurred. Please try again."
+          : "خطای ارتباط با سرور رخ داد. لطفاً دوباره تلاش کنید."}
       >
+
+        <!-- Personal and company information -->
         <div class="form-grid">
+
           <div class="form-field">
             <label for="contact-name">
               {isEnglish ? "Full Name *" : "نام و نام خانوادگی *"}
             </label>
+
             <input
               id="contact-name"
               name="name"
@@ -70,6 +112,7 @@ const subjects = [
             <label for="contact-company">
               {isEnglish ? "Company" : "نام شرکت"}
             </label>
+
             <input
               id="contact-company"
               name="company"
@@ -84,6 +127,7 @@ const subjects = [
             <label for="contact-email">
               {isEnglish ? "Email Address *" : "آدرس ایمیل *"}
             </label>
+
             <input
               id="contact-email"
               name="email"
@@ -100,6 +144,7 @@ const subjects = [
             <label for="contact-phone">
               {isEnglish ? "Phone Number" : "شماره تماس"}
             </label>
+
             <input
               id="contact-phone"
               name="phone"
@@ -110,14 +155,20 @@ const subjects = [
               dir="ltr"
             />
           </div>
+
         </div>
 
+        <!-- Subject -->
         <div class="form-field">
           <label for="contact-subject">
             {isEnglish ? "Subject *" : "موضوع درخواست *"}
           </label>
 
-          <select id="contact-subject" name="subject" required>
+          <select
+            id="contact-subject"
+            name="subject"
+            required
+          >
             <option value="">
               {isEnglish ? "Select a subject" : "موضوع را انتخاب کنید"}
             </option>
@@ -130,6 +181,7 @@ const subjects = [
           </select>
         </div>
 
+        <!-- Message -->
         <div class="form-field">
           <label for="contact-message">
             {isEnglish ? "Your Message *" : "متن پیام *"}
@@ -151,6 +203,7 @@ const subjects = [
         <!-- Honeypot spam protection -->
         <div class="hp-field" aria-hidden="true">
           <label for="contact-website">Website</label>
+
           <input
             id="contact-website"
             name="website"
@@ -160,75 +213,111 @@ const subjects = [
           />
         </div>
 
+        <!-- Cloudflare Turnstile -->
         <div
           class="cf-turnstile"
           data-sitekey={siteKey}
           data-action="contact"
         ></div>
 
-        <p class="form-status" data-status aria-live="polite"></p>
+        <!-- Status message -->
+        <p
+          class="form-status"
+          data-status
+          aria-live="polite"
+          role="status"
+        ></p>
 
+        <!-- Submit -->
         <button type="submit" class="button button-primary">
           {isEnglish ? "Send Message" : "ارسال پیام"}
         </button>
+
       </form>
     </div>
   </div>
 </section>
 
-<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script
+  is:inline
+  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+  async
+  defer
+></script>
 
 <script>
-  declare global {
-    interface Window {
-      turnstile?: {
-        reset: (container?: HTMLElement) => void;
-      };
-    }
-  }
   interface ContactApiResponse {
-  success: boolean;
-  message?: string;
+    success: boolean;
+    message?: string;
   }
-  document.querySelectorAll<HTMLFormElement>("[data-contact-form]")
+
+  interface TurnstileWindow extends Window {
+    turnstile?: {
+      reset: (container?: HTMLElement) => void;
+    };
+  }
+
+  const browserWindow = window as TurnstileWindow;
+
+  document
+    .querySelectorAll<HTMLFormElement>("[data-contact-form]")
     .forEach((form) => {
+
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const status = form.querySelector<HTMLElement>("[data-status]");
-        const button = form.querySelector<HTMLButtonElement>(
-          'button[type="submit"]'
-        );
+        const status =
+          form.querySelector<HTMLElement>("[data-status]");
 
-        if (!status || !button) return;
+        const button =
+          form.querySelector<HTMLButtonElement>(
+            'button[type="submit"]'
+          );
+
+        if (!status || !button || button.disabled) {
+          return;
+        }
 
         status.textContent = "";
-        button.disabled = true;
+        status.removeAttribute("data-state");
+
+        // Validate normal HTML form fields.
+        if (!form.reportValidity()) {
+          return;
+        }
 
         const formData = new FormData(form);
-        const payload: Record<string, string> = {};
 
-        formData.forEach((value, key) => {
-          if (typeof value === "string") {
-            payload[key] = value;
-          }
-        });
-
-        payload.language = form.dataset.language ?? "fa";
-
-        payload.turnstileToken =
-        formData.get("cf-turnstile-response")?.toString() ?? "";
-        
         const isEnglish = form.dataset.language === "en";
-        if (!payload.turnstileToken) {
-        status.textContent = isEnglish
-            ? "Please complete the security verification."
-            : "لطفاً تأیید امنیتی را تکمیل کنید.";
 
-        status.dataset.state = "error";
-        button.disabled = false;
-        return;
+        const verificationError =
+          form.dataset.verificationError ??
+          "Please complete the security verification.";
+
+        const turnstileToken =
+          formData.get("cf-turnstile-response")?.toString() ?? "";
+
+        // Validate Cloudflare Turnstile.
+        if (!turnstileToken) {
+          status.textContent = verificationError;
+          status.dataset.state = "error";
+          return;
         }
+
+        // Explicitly construct the API payload.
+        const payload = {
+          name: formData.get("name")?.toString().trim() ?? "",
+          email: formData.get("email")?.toString().trim() ?? "",
+          company: formData.get("company")?.toString().trim() ?? "",
+          phone: formData.get("phone")?.toString().trim() ?? "",
+          subject: formData.get("subject")?.toString() ?? "",
+          message: formData.get("message")?.toString().trim() ?? "",
+          language: form.dataset.language ?? "fa",
+          turnstileToken,
+        };
+
+        // Disable submission while the request is running.
+        button.disabled = true;
 
         try {
           const response = await fetch(
@@ -236,35 +325,46 @@ const subjects = [
             {
               method: "POST",
               headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
               },
-              body: JSON.stringify(payload)
+              body: JSON.stringify(payload),
             }
           );
 
-          const result: ContactApiResponse = await response.json();
+          const result =
+            await response.json() as ContactApiResponse;
 
           if (!response.ok || !result.success) {
             throw new Error("Submission failed");
           }
 
+          // Success.
           form.reset();
-          status.textContent = form.dataset.success ?? "Success";
+
+          status.textContent =
+            form.dataset.success ?? "Success";
+
           status.dataset.state = "success";
 
-          window.turnstile?.reset(
-            form.querySelector<HTMLElement>(".cf-turnstile") ?? undefined
-          );
+        } catch (error) {
+          console.error("Contact form submission error:", error);
 
-        } catch {
-          status.textContent = form.dataset.error ?? "Error";
+          status.textContent =
+            form.dataset.networkError ??
+            form.dataset.error ??
+            (isEnglish
+              ? "Unable to send your message."
+              : "ارسال پیام با مشکل مواجه شد.");
+
           status.dataset.state = "error";
 
-          window.turnstile?.reset(
-            form.querySelector<HTMLElement>(".cf-turnstile") ?? undefined
+        } finally {
+          // Always reset Turnstile after submission.
+          browserWindow.turnstile?.reset(
+            form.querySelector<HTMLElement>(".cf-turnstile") ??
+            undefined
           );
 
-        } finally {
           button.disabled = false;
         }
       });
