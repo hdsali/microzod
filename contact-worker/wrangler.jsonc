@@ -1,0 +1,32 @@
+
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+  
+    "name": "microzod-contact-api",
+    "main": "src/index.ts",
+  
+    "compatibility_date": "2026-12-05",
+  
+    "workers_dev": true,
+  
+    "observability": {
+      "enabled": true
+    },
+  
+    "vars": {
+      "CONTACT_TO_EMAIL": "contact@microzod.ir",
+      "CONTACT_FROM_EMAIL": "Microzod Website <contact@microzod.ir>",
+  
+      "ALLOWED_ORIGINS": "https://microzod.ir,https://www.microzod.ir,http://localhost:4321",
+  
+      "TURNSTILE_ALLOWED_HOSTNAMES": "microzod.ir,www.microzod.ir,localhost"
+    },
+  
+    "secrets": {
+      "required": [
+        "RESEND_API_KEY",
+        "TURNSTILE_SECRET_KEY"
+      ]
+    }
+  }
+  

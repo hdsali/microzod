@@ -1,5 +1,18 @@
+
 ---
 import BasicPage from "../../components/BasicPage.astro";
+import ContactForm from "../../components/ContactForm.astro";
 import { en } from "../../data/en";
 ---
-<BasicPage lang="en" dir="ltr" homeHref="/en/" content={en} title="Contact Microzod" description="Contact Microzod to discuss our products or your software project." intro="Tell us about your needs, request product information or discuss a custom software project." />
+
+<BasicPage
+  lang="en"
+  dir="ltr"
+  homeHref="/en/"
+  content={en}
+  title="Contact Microzod"
+  description="Get in touch with Microzod to learn more about our products or discuss your software development project."
+  intro="Whether you would like to learn more about our products, discuss your requirements, or explore a custom software project, we'd be happy to hear from you."
+>
+  <ContactForm lang="en" />
+</BasicPage>

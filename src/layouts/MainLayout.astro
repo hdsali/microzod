@@ -2,7 +2,7 @@
 import "../styles/global.css";
 const { title, description, lang = "fa", dir = "rtl", alternateHref } = Astro.props;
 const isEnglish = lang === "en";
-const homeUrl = isEnglish ? "/en/" : "/";
+//const homeUrl = isEnglish ? "/en/" : "/";
 const faUrl = isEnglish ? (alternateHref ?? "/") : Astro.url.pathname;
 const enUrl = isEnglish ? Astro.url.pathname : (alternateHref ?? "/en/");
 ---

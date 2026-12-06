@@ -1,29 +1,75 @@
+
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import Header from "./Header.astro";
 import Footer from "./Footer.astro";
-const { lang = "fa", dir = "rtl", title, description, intro, content, homeHref } = Astro.props;
+
+const {
+  lang = "fa",
+  dir = "rtl",
+  title,
+  description,
+  intro,
+  content,
+  homeHref
+} = Astro.props;
+
+const hasCustomContent = Astro.slots.has("default");
 ---
-<MainLayout title={`${title} | Microzod`} description={description} lang={lang} dir={dir}>
+
+<MainLayout
+  title={`${title} | Microzod`}
+  description={description}
+  lang={lang}
+  dir={dir}
+>
   <Header content={content} lang={lang} />
+
   <main>
     <section class="hero" style="min-height: 390px">
       <div class="container" style="padding-block: 90px 80px; position:relative">
-        <span class="eyebrow">{lang === "en" ? "MICROZOD" : "میکروزاد"}</span>
-        <h1 style="max-width:780px; margin:22px 0; font-size:clamp(2.3rem,5vw,3.8rem); line-height:1.3">{title}</h1>
+        <span class="eyebrow">
+          {lang === "en" ? "MICROZOD" : "میکروزاد"}
+        </span>
+
+        <h1 style="max-width:780px; margin:22px 0; font-size:clamp(2.3rem,5vw,3.8rem); line-height:1.3">
+          {title}
+        </h1>
+
         <p class="hero-copy">{intro}</p>
-        <a class="button button-primary" href={homeHref}>{lang === "en" ? "Back to home" : "بازگشت به خانه"}</a>
+
+        <a class="button button-primary" href={homeHref}>
+          {lang === "en" ? "Back to home" : "بازگشت به خانه"}
+        </a>
       </div>
     </section>
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">{lang === "en" ? "COMING NEXT" : "در حال تکمیل"}</span>
-          <h2>{lang === "en" ? "More details are on the way" : "جزئیات این بخش در حال آماده‌سازی است"}</h2>
-          <p>{lang === "en" ? "This page is part of the initial website structure. Its final content, screenshots and product details will be added in the next implementation phase." : "این صفحه بخشی از ساختار اولیه وب‌سایت است. محتوای نهایی، تصاویر و جزئیات مربوط به آن در مرحله بعدی پیاده‌سازی تکمیل خواهد شد."}</p>
+
+    {!hasCustomContent && (
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">
+              {lang === "en" ? "COMING NEXT" : "در حال تکمیل"}
+            </span>
+
+            <h2>
+              {lang === "en"
+                ? "More details are on the way"
+                : "جزئیات این بخش در حال آماده‌سازی است"}
+            </h2>
+
+            <p>
+              {lang === "en"
+                ? "This page is part of the initial website structure. Its final content, screenshots and product details will be added in the next implementation phase."
+                : "این صفحه بخشی از ساختار اولیه وب‌سایت است. محتوای نهایی، تصاویر و جزئیات مربوط به آن در مرحله بعدی پیاده‌سازی تکمیل خواهد شد."}
+            </p>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )}
+
+    <slot />
   </main>
+
   <Footer content={content} lang={lang} />
 </MainLayout>
